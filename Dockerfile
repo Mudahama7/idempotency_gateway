@@ -1,5 +1,5 @@
 # ---------- Stage 1: build ----------
-FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 
 # Resolve dependencies first so this layer is cached until pom.xml changes
@@ -16,7 +16,9 @@ WORKDIR /app
 # Run as a non-root user
 RUN addgroup -S app && adduser -S app -G app
 
-COPY --from=build /app/target/idempotency-gateway-*.jar app.jar
+# Wildcard so the jar name does not depend on the artifactId/version in pom.xml
+# (the repackaged Spring Boot jar is the only *.jar; the original is *.jar.original)
+COPY --from=build /app/target/*.jar app.jar
 USER app
 
 # Render injects PORT (default 10000); the app reads it via server.port=${PORT:8080}
