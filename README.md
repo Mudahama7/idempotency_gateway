@@ -15,7 +15,6 @@ Built with **Java 21 + Spring Boot 4.1.2 and an in-memory store.
 5. [Design decisions](#5-design-decisions)
 6. [Developer's Choice: key expiry (TTL)](#6-developers-choice-key-expiry-ttl)
 7. [Project structure](#7-project-structure)
-8. [Known limitations and production path](#8-known-limitations-and-production-path)
 
 ---
 
