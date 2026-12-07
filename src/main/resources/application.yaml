@@ -1,3 +1,10 @@
 spring:
   application:
     name: idempotency_gateway
+server:
+  port: 8080
+gateway:
+  ttl: PT24H
+  cleanup-interval: PT1M
+  wait-timeout: PT30S
+  processing-delay: PT2S
