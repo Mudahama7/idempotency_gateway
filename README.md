@@ -170,7 +170,7 @@ All settings live in `src/main/resources/application.yml` (ISO-8601 durations):
 ##### Example 1: first request (happy path)
 
 ```bash
-curl -i -X POST http://localhost:8080/process-payment \
+curl -i -X POST http://localhost:8080/api/process-payment \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: order-1001" \
   -d '{"amount": 100, "currency": "GHS"}'
@@ -195,7 +195,7 @@ Takes about 2 seconds (simulated processing).
 ##### Example 2: duplicate request (same key, same body)
 
 ```bash
-curl -i -X POST http://localhost:8080/process-payment \
+curl -i -X POST http://localhost:8080/api/process-payment \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: order-1001" \
   -d '{"amount": 100, "currency": "GHS"}'
@@ -220,7 +220,7 @@ Returned instantly. The `transactionId` is identical to the first response, whic
 ##### Example 3: same key, different body
 
 ```bash
-curl -i -X POST http://localhost:8080/process-payment \
+curl -i -X POST http://localhost:8080/api/process-payment \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: order-1001" \
   -d '{"amount": 500, "currency": "GHS"}'
@@ -241,12 +241,12 @@ Content-Type: application/json
 
 ```bash
 # Terminal 1
-curl -i -X POST http://localhost:8080/process-payment \
+curl -i -X POST http://localhost:8080/api/process-payment \
   -H "Content-Type: application/json" -H "Idempotency-Key: order-2002" \
   -d '{"amount": 250, "currency": "USD"}' &
 
 # Terminal 2, a fraction of a second later, same key
-curl -i -X POST http://localhost:8080/process-payment \
+curl -i -X POST http://localhost:8080/api/process-payment \
   -H "Content-Type: application/json" -H "Idempotency-Key: order-2002" \
   -d '{"amount": 250, "currency": "USD"}'
 ```
